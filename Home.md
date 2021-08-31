@@ -1,0 +1,6 @@
+# Welcome to Blaise's SEC-350 wiki!
+
+### Week 1
+* `Security Perimeter`: Binds computing/information assets you're responsible for and describes physical + logical separations between areas of trust.  
+* `Asset Inventory`: All devices with network connectivity, Hostnames & Aliases, IP + Mac, Function, Locations, POS, Os, Version, Serial Number, Licenses, contracts, receipts. 
+* [Routing and DMZ lab]
