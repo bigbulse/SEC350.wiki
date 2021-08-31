@@ -75,7 +75,34 @@
   * set nat source rule 10 translation address masquerade
 * commit, save, exit
 
+## Configuring fw01 for DNS forwarding
+* log into fw01 and do the following commands:
+  * `configure`
+  * `set service dns forwarding listen-address 172.16.50.2`
+  * `set service dns forwarding allow-from 172.16.50.0/29`
+  * commit and save
+* Now you can ping hostnames on web01!
 
+## log01
+* Set log01 vm to the DMZ
+* log in as root and set ip address to `172.16.50.5/29` via nmtui
+* set host name to log01-blaise
 
-   
+## Configuring httpd on web01
+* Install httpd on web01
+  * `yum install httpd`
+  * `systemctl start httpd`
+  * `systemctl enable httpd`
 
+## Configuring firewall on web01
+* firewall-cmd --permanent --add-port=80/tcp
+* firewall-cmd --permanent --add-port=443/tcp
+* firewall-cmd --permanent --add-service=http
+* firewall-cmd --permanent --add-service=https
+* firewall-cmd --reload
+
+## Testing httpd on web01 from rw01
+* log into fw01
+* open Advanced Network Configuration under the settings tab
+* Click on "Wired Connection 1" -> "IPv4 Settings"
+* 
