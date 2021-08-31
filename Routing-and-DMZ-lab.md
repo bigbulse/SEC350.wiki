@@ -16,7 +16,7 @@
     
     >> ethernets:
     
-    >> eth01:
+    >> ens160:
   
     >> addresses:
     >>>  10.0.17.11
@@ -27,6 +27,54 @@
     >>>  [10.0.17.2]
 
 * sudo netplan apply
+
+## fw01
+* Set the network adapters for the vm as follows:
+  * Network Adapter 1: WAN
+  * Network Adapter 2: DMZ
+  * Network Adapter 3: LAN (note, this adapter must be added manually via `add new device` in the top right)
+* Log in: username - vyos, password - Ch@mpl@1n!21
+* set the hostname via the following command format:
+  * `configure`
+  * `set system host-name fw1-yourname`
+  * `commit`
+  * `save`
+  * `exit` 
+* Exit again to return to the log in page 
+* After verifying the hostname, log back in
+* Type `configure`
+* `show interfaces`
+* delete any dhcp interfaces with: `delete interfaces ethernet eth0 address dhcp`
+* `set interface ethernet eth0 address 10.0.17.111/24`
+* commit and save
+* `set interface ethernet eth0 description SEC350-WAN`
+* commit, save, exit
+* repeat this process with eth1 being DMZ and eth2 being LAN
+  * BLAISE-DMZ: 172.16.50.2/29
+  * BLAISE-LAN: 172.16.150.2/24
+* `configure`
+* `set protocols static route 0.0.0.0/0 next-hop 10.0.17.2`
+* `set system name-server 10.0.17.2`
+* ping google.com to test connectivity
+
+## web01
+* Set the vm net adapter to the dmz 
+* default root password for CentOS VM's is: Ch@mpl@1n!21
+* `useradd bnotter`
+* `moduser -aG wheel bnotter`
+* `passwd bnotter`
+* hostnamectl set-hostname web01-blaise
+* set network with nmtui, IP = 172.16.50.3/29, default = 172.16.50.2
+* Configuring fw01 for NAT and DNS Forwarding on fw01 
+* go back into fw01-blaise and run the following commands:
+  * configure
+  * set nat source rule 10 description “NAT FROM DMZ to WAN”
+  * set nat source rule 10 outbound-interface eth0
+  * set nat source rule 10 source address 172.16.50.0/29
+  * set nat source rule 10 translation address masquerade
+* commit, save, exit
+
+
 
    
 
