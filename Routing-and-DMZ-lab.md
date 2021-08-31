@@ -125,4 +125,12 @@
 ## Configuring rsyslog client on web01
 * log into web01
 * Create the following file: /etc/rsyslog.d/sec350.conf
+  * user.notice @172.16.50.5
 * restart rsyslog
+* Test rsyslog messaging from web01 to log01
+  * logger -t test TESTFROMWEB01TOLOG01
+* On log01 -> tail /var/log/messages
+
+## rw01->SSH->web01->SSH->log01
+* From rw01, use a SSH session to login to web01, from that SSH session login to log01.
+* `ssh bnotter@172.16.50.3`
