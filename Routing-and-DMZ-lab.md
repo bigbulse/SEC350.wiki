@@ -65,7 +65,8 @@
 * `passwd bnotter`
 * hostnamectl set-hostname web01-blaise
 * set network with nmtui, IP = 172.16.50.3/29, default = 172.16.50.2
-* Configuring fw01 for NAT and DNS Forwarding on fw01 
+
+## Configuring fw01 for NAT and DNS Forwarding on fw01 
 * go back into fw01-blaise and run the following commands:
   * configure
   * set nat source rule 10 description “NAT FROM DMZ to WAN”
