@@ -109,6 +109,20 @@
   >> [-] to: 172.16.50.0/29
 
   >>   via: 10.0.17.111
-* ok and save
-* Open terminal and do: `sudo service network-manager restart`
+* sudo netplan apply
 * Open the web broswer -> http://172.16.50.3
+
+## Configuring rsyslog services on log01
+* firewall-cmd --permanent --add-port=514/tcp
+* firewall-cmd --permanent --add-port=514/udp
+* firewall-cmd --reload
+* firewall-cmd --list-all
+* vi /etc/rsyslog.conf 
+* navigate to "Provides UDP syslog reception" and "Provides TCP syslog reception" -> uncomment out the appropriate lines
+* systemctl restart rsyslog
+* netstat -tupan : grep 514
+
+## Configuring rsyslog client on web01
+* log into web01
+* Create the following file: /etc/rsyslog.d/sec350.conf
+* restart rsyslog
