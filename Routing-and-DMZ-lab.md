@@ -103,10 +103,12 @@
 
 ## Testing httpd on web01 from rw01
 * log into fw01
-* open Advanced Network Configuration under the settings tab
-* Click on "ens160" -> "IPv4 Settings"
-* click "routes"
-* Add connection: IPv4=172.16.50.0 netmask=255.255.255.248, Gateway=10.0.17.111
+* edit /etc/netplan/01-network-manager-all.yaml
+* Add connection: 
+> routes:
+  >> [-] to: 172.16.50.0/29
+
+  >>   via: 10.0.17.111
 * ok and save
 * Open terminal and do: `sudo service network-manager restart`
 * Open the web broswer -> http://172.16.50.3
