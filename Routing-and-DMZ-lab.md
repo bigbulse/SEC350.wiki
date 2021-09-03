@@ -59,7 +59,6 @@
 
 ## web01
 * Set the vm net adapter to the dmz 
-* default root password for CentOS VM's is: Ch@mpl@1n!21
 * `useradd bnotter`
 * `moduser -aG wheel bnotter`
 * `passwd bnotter`
