@@ -33,7 +33,7 @@
   * Network Adapter 1: WAN
   * Network Adapter 2: DMZ
   * Network Adapter 3: LAN (note, this adapter must be added manually via `add new device` in the top right)
-* Log in: username - vyos, password - Ch@mpl@1n!21
+* Log in: username - vyos
 * set the hostname via the following command format:
   * `configure`
   * `set system host-name fw1-yourname`
