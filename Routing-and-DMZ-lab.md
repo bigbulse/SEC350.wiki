@@ -1,5 +1,5 @@
 ## rw01
-* Log into champuse, password: Ch@mpl@1n!21
+* Log into champuse
 * promote to root: `sudo -i`
 * Add new sudo user:
    * adduser bnotter (follow prompts)
