@@ -19,7 +19,7 @@
 
 ### rw01->web01
 * SSH into web01 from rw01, make sure you type the wrong password at least once.
-* /var/log/remote-syslog/web01-hostname/ on Log01 should show the password failure
+* `/var/log/remote-syslog/web01-blaise/date.sshd.log` on Log01 should show the password failure
 
 
 ### FW01
