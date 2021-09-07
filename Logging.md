@@ -24,4 +24,49 @@
 
 ### FW01 authpriv configuration
 * Adjust vyos to send authentication messages from fw01 to log01
+* `configure`
+* `set system syslog host 172.16.50.5 facility authpriv level info`
+* `commit`
+* `save`
+* exit and log back into vyos to force it to send authentication logs to log01 
+
+### Back to Log01
+* Install tree
+* `yum install tree`
+* `tree /var/log/remote-syslog/`
+
+### splunk on log01
+* Make sure you are in the home dir
+* `wget -c http://10.0.17.3/sec350/splunk-8.0.5.rpm`
+* install splunk
+  * `rpm -ivh splunk-8.0.5.rpm`
+* Start splunk
+  * `cd /opt/splunk/bin`
+  * `./splunk start --accept-license`
+  * `./splunk enable boot-start`
+* `firewall-cmd --permanent --add-port=8000/tcp`
+* `firewall-cmd --reload`
+* `firwall-cmd --list-all`
+
+### Splunk web gui 
+* Log into rw01
+* navigate to `http://172.16.50.5:8000/`
+* log into splunk using the admin account created earlier
+
+### Adding data to Splunk
+* In the splunk gui, navigate to `Settings → Data Inputs → Files and Directories → New Local File and Directory`
+* Under file directory put `/var/log/remote-syslog`, then click continously monitor, then click next at the top
+* Click the select button and Select a source type of of Operating System->linux_messages_syslog 
+* Select segment 4 of the log path to be the host name example:  /var/log/remote-syslog/hostname.
+* Create a new index called remote-syslog (accept defaults for the new index)
+* fw1 and web01 should be under hosts if done correctly
+
+### Generate auth logs on vyOS and web01
+* From rw01, ssh into fw01 and then to web01 to test the logs (fail a few times)
+* When you reach web01 type the following command
+  * `logger -t SEC350 "SSH from SEC350.cyber.local -> Fw01 -> WEB01"`
+* Verify the log in logs
+* On the Splunk gui, go to fields on the left, process -> sshd
+
+
 
