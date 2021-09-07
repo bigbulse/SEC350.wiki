@@ -12,7 +12,7 @@
 * `cat /var/log/remote-syslog/Web01-blaise/...` Use tab to complete the query
 * If done correctly, will print the logger message
 
-### Web01
+### Web01 authpriv logging
 * Add the following line to sec350.conf in /etc/rsyslog.d on web01
   * `authpriv.*  @172.16.50.5` where the IP is the IP of log01
 * restart rsyslog
@@ -22,4 +22,6 @@
 * `/var/log/remote-syslog/web01-blaise/date.sshd.log` on Log01 should show the password failure
 
 
-### FW01
+### FW01 authpriv configuration
+* Adjust vyos to send authentication messages from fw01 to log01
+
