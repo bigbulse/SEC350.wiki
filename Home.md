@@ -8,3 +8,5 @@
 ## Week 2 - 9/7/2021
 * `Logging`: enables the security principle of accountability
   * Collect only logs you need 
+  * Determine size
+  * Consider staffing/budget
