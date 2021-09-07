@@ -142,3 +142,5 @@
 ## rw01->SSH->web01->SSH->log01
 * From rw01, use a SSH session to login to web01, from that SSH session login to log01.
 * `ssh bnotter@172.16.50.3`
+
+[Next step is logging](https://github.com/bigbulse/SEC350/wiki/Logging)
