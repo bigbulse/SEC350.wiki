@@ -1,3 +1,12 @@
+## Network
+* rw01: WAN
+* fw01:
+  * 1: WAN
+  * 2: DMZ
+  * 3: LAN
+  * Web01: DMZ
+  * Log01: DMZ
+
 ## rw01
 * Log into champuse
 * promote to root: `sudo -i`
