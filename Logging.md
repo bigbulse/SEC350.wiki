@@ -67,6 +67,7 @@
   * `logger -t SEC350 "SSH from SEC350.cyber.local -> Fw01 -> WEB01"`
 * Verify the log in logs
 * On the Splunk gui, go to fields on the left, process -> sshd
+* useuful search time: `source="/var/log/remote-syslog/*" 
 
 
 
