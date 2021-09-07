@@ -1,9 +1,9 @@
 ## Network
 * rw01: WAN
 * fw01:
-  * 1: WAN
-  * 2: DMZ
-  * 3: LAN
+  * Adapter 1: WAN
+  * Adapter 2: DMZ
+  * Adapter 3: LAN
   * Web01: DMZ
   * Log01: DMZ
 
