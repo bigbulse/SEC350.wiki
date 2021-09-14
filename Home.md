@@ -11,6 +11,7 @@
   * Determine size of infrastructure
   * Consider staffing/budget
   * Synchronize time
+* [Logging](https://github.com/bigbulse/SEC350/wiki/Logging)
 
 ## Week 3 - 9/14/2021
 * `Segmentation`: 
