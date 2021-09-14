@@ -11,3 +11,6 @@
   * Determine size of infrastructure
   * Consider staffing/budget
   * Synchronize time
+
+## Week 3 - 9/14/2021
+* `Segmentation`: 
