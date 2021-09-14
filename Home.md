@@ -15,3 +15,9 @@
 
 ## Week 3 - 9/14/2021
 * `Segmentation`
+* Isolate Management from LAN/Production
+* Physical separate management network
+  * Option 1: Dual hoaming managed hosts
+  * Option 2: Route management traffic from MGMT->PROD through firewall
+* VLANs
+* Propriety 
