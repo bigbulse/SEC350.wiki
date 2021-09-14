@@ -92,6 +92,31 @@ save
 * `ping -c1 172.16.200.10` from web01
 
 ## logging
+* move to web01
+* Edit the following line to sec350.conf in /etc/rsyslog.d on web01
+```
+user.notice @172.16.200.10
+authpriv.* @172.16.200.10
+```
+* systemctl restart rsyslog
+* GO TO FW1
+```
+configure
+set system syslog host 172.16.200.10 facility authpriv level info
+commit
+save
+```
+* GO TO FW1-MGMT
+```
+configure
+set system syslog host 172.16.200.10 facility authpriv level info
+commit
+save
+```
+* verify on log01
+  * cd /var/log/remote-syslog/
+
+
 * Move to log01 /opt/splunk/bin
 * `cd/opt/splunk/bin`
 * `./splunk restart`
