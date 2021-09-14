@@ -120,3 +120,14 @@ save
 * Move to log01 /opt/splunk/bin
 * `cd/opt/splunk/bin`
 * `./splunk restart`
+
+## MGMT01
+* set adapter to MGMT
+* Configure the Virtual Network for mgmt01 to be SEC350-MGMT. If prompted for a product key, skip that step. If prompted to be discoverable by other devices on your network, allow that.
+```
+HostName: 	mgmt01-yourname
+Account: yourname-adm in Admin group
+IP Address: 	172.16.200.11
+Netmask: 	255.255.255.240
+Gateway & DNS: 172.16.200.2
+```
