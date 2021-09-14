@@ -1,5 +1,5 @@
 # Welcome to Blaise's SEC-350 wiki!
-![network map](https://github.com/bigbulse/SEC350/blob/main/Copy%20of%20Week%202%20-Architecture.drawio.png?raw=true)
+![network map](https://github.com/bigbulse/SEC350/blob/main/Netmap.png.png)
 ## Week 1
 * `Security Perimeter`: Binds computing/information assets you're responsible for and describes physical + logical separations between areas of trust.  
 * `Asset Inventory`: All devices with network connectivity, Hostnames & Aliases, IP + Mac, Function, Locations, POS, Os, Version, Serial Number, Licenses, contracts, receipts. 
