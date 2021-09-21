@@ -21,3 +21,6 @@
   * Option 2: Route management traffic from MGMT->PROD through firewall
 * VLANs
 * Propriety 
+
+# Week 4: 9/21/21
+* Zones
