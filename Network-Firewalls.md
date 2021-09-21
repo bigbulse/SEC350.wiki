@@ -126,6 +126,7 @@ set firewall name WAN-to-LAN rule 1 action accept
 * wks01 should be able to ping log01 and browse to splunk on log01 before you start this configuration
   * ping 172.16.200.10
   * http://172.16.200.10:8000/
+
 ### Create LAN and MGMT zones on fw-mgmt
 * Config
 ```
@@ -161,11 +162,4 @@ set firewall name LAN-to-MGMT rule 1 action accept
 set firewall name LAN-to-MGMT rule 1 state established enable
 ```
 * commit, save
-```
-set firewall name LAN-to-MGMT rule 15 action accept
-set firewall name LAN-to-MGMT rule 15 destination address 172.16.50.3
-set firewall name LAN-to-MGMT rule 15 destination port 80
-set firewall name LAN-to-MGMT rule 15 protocol tcp
-set firewall name LAN-to-MGMT rule 15 description "80/tcp traffic from web01"
-```
-* commit, save
+
