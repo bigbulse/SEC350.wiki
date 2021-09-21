@@ -16,7 +16,7 @@ Log01 - 172.16.200.10
 Wks01 - 172.16.150.2
 
 ## Configure fw01
-* Edit
+* Config
 ```
 set zone-policy zone WAN interface eth0
 set zone-policy zone DMZ interface eth1
@@ -129,6 +129,11 @@ set firewall name WAN-to-LAN rule 1 action accept
 ### Create LAN and MGMT zones on fw-mgmt
 * Config
 ```
+set zone-policy zone MGMT interface eth0
+set zone-policy zone LAN interface eth1
+```
+* Commit, save
+```
 set firewall name LAN-to-MGMT default-action drop
 set firewall name LAN-to-MGMT  enable-default-log
 set firewall name MGMT-to-LAN default-action drop
@@ -139,10 +144,15 @@ set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
 * Commit, Save
 
 ```
+set firewall name LAN-to-MGMT rule 10 action accept
+set firewall name LAN-to-MGMT rule 10 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 10 destination port 514
+set firewall name LAN-to-MGMT rule 10 protocol udp
+```
+* Commit, save
+```
 set firewall name LAN-to-MGMT rule 20 action accept
 set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.10
-set firewall name LAN-to-MGMT rule 20 destination port 514
-set firewall name LAN-to-MGMT rule 20 protocol udp
 set firewall name LAN-to-MGMT rule 20 protocol icmp
 ```
 * Commit, save
