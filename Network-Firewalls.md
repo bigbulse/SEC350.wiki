@@ -72,3 +72,42 @@ set zone-policy  zone LAN from DMZ firewall name DMZ-to-LAN
 set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
 ```
 * Commit, save
+* On Web01
+  * `logger -t testfw Web01-to-Log01`
+* On fw01
+  * `tail /var/log/messages`
+* Config
+```
+set firewall name DMZ-to-LAN rule 10 action accept
+set firewall name DMZ-to-LAN rule 10 destination address 172.16.200.10
+set firewall name DMZ-to-LAN rule 10 destination port 514
+set firewall name DMZ-to-LAN rule 10 protocl udp
+```
+* Commit, save
+* You should be able to send messages from Web01 to Log01
+
+## LAN to DMZ
+* Config
+```
+set firewall name LAN-to-DMZ rule 15 action accept
+set firewall name LAN-to-DMZ rule 15 destination address 172.16.50.3
+set firewall name LAN-to-DMZ rule 15 destination port 80
+set firewall name LAN-to-DMZ rule 15 protocol tcp
+set firewall name LAN-to-DMZ rule 15 description "80/tcp traffic from web01"
+```
+* Commit, save
+```
+set firewall name DMZ-to-LAN rule 15 action accept
+set firewall name DMZ-to-LAN rule 15 state established enable
+```
+* commit, save
+
+## LAN-to-WAN
+* Config
+```
+set firewall name LAN-to-WAN default-action drop
+set firewall name LAN-to-WAN enable-default-log
+set zone-policy zone WAN from LAN firewall name LAN-to-WAN
+set firewall name LAN-to-WAN rule 1 action accept
+```
+* Commit, save
