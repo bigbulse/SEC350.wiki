@@ -122,15 +122,15 @@ set firewall name WAN-to-LAN rule 1 action accept
 ```
 * Commit, save
 
-## Configuring fw-mgmt
+# Configuring fw-mgmt
 * wks01 should be able to ping log01 and browse to splunk on log01 before you start this configuration
   * ping 172.16.200.10
   * http://172.16.200.10:8000/
 ### Create LAN and MGMT zones on fw-mgmt
 * Config
 ```
-set zone-policy zone MGMT interface eth0
-set zone-policy zone LAN interface eth1
+set zone-policy zone MGMT interface eth1
+set zone-policy zone LAN interface eth0
 ```
 * Commit, save
 ```
