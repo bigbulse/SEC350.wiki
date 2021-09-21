@@ -111,3 +111,18 @@ set zone-policy zone WAN from LAN firewall name LAN-to-WAN
 set firewall name LAN-to-WAN rule 1 action accept
 ```
 * Commit, save
+
+## WAN-to-LAN
+* Config
+```
+set firewall name WAN-to-LAN default-action drop
+set firewall name WAN-to-LAN enable-default-log
+set zone-policy zone LAN from WAN firewall name WAN-to-LAN
+set firewall name WAN-to-LAN rule 1 action accept
+```
+* Commit, save
+
+## Configuring fw-mgmt
+* wks01 should be able to ping log01 and browse to splunk on log01 before you start this configuration
+  * ping 172.16.200.10
+  * http://172.16.200.10:8000/
