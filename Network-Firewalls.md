@@ -54,4 +54,21 @@ set firewall name WAN-to-DMZ rule 10 description "Allow WAN Access to Web01 HTTP
 ```
 * Commit, Save
 * Do the same failure test from before
+```
+set firewall name DMZ-to-WAN rule 1 action accept
+set firewall name DMZ-to-WAN rule 1 state established enable
+```
+* commit, save
+* wget web01 from rw01, this should work now!
 
+## DMZ and LAN Traffic
+* Config
+```
+set firewall name DMZ-to-LAN default-action drop
+set firewall name DMZ-to-LAN  enable-default-log
+set firewall name LAN-to-DMZ default-action drop
+set firewall name LAN-to-DMZ enable-default-log 
+set zone-policy  zone LAN from DMZ firewall name DMZ-to-LAN
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+```
+* Commit, save
