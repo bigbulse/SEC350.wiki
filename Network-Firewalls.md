@@ -126,3 +126,23 @@ set firewall name WAN-to-LAN rule 1 action accept
 * wks01 should be able to ping log01 and browse to splunk on log01 before you start this configuration
   * ping 172.16.200.10
   * http://172.16.200.10:8000/
+### Create LAN and MGMT zones on fw-mgmt
+* Config
+```
+set firewall name DMZ-to-LAN default-action drop
+set firewall name DMZ-to-LAN  enable-default-log
+set firewall name LAN-to-DMZ default-action drop
+set firewall name LAN-to-DMZ enable-default-log 
+set zone-policy  zone LAN from DMZ firewall name DMZ-to-LAN
+set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+```
+* Commit, Save
+
+```
+set firewall name LAN-to-MGMT rule 20 action accept
+set firewall name LAN-to-MGMT rule 20 destination address 172.16.200.10
+set firewall name LAN-to-MGMT rule 20 destination port 514
+set firewall name LAN-to-MGMT rule 20 protocol udp
+set firewall name LAN-to-MGMT rule 20 protocol icmp
+```
+* Commit, save
