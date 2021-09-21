@@ -129,12 +129,12 @@ set firewall name WAN-to-LAN rule 1 action accept
 ### Create LAN and MGMT zones on fw-mgmt
 * Config
 ```
-set firewall name DMZ-to-LAN default-action drop
-set firewall name DMZ-to-LAN  enable-default-log
-set firewall name LAN-to-DMZ default-action drop
-set firewall name LAN-to-DMZ enable-default-log 
-set zone-policy  zone LAN from DMZ firewall name DMZ-to-LAN
-set zone-policy zone DMZ from LAN firewall name LAN-to-DMZ
+set firewall name LAN-to-MGMT default-action drop
+set firewall name LAN-to-MGMT  enable-default-log
+set firewall name MGMT-to-LAN default-action drop
+set firewall name MGMT-to-LAN enable-default-log 
+set zone-policy  zone MGMT from LAN firewall name LAN-to-MGMT
+set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
 ```
 * Commit, Save
 
