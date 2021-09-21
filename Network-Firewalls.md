@@ -159,7 +159,6 @@ set firewall name MGMT-to-LAN rule 20 protocol icmp
 * Commit, save
 ```
 set firewall name LAN-to-MGMT rule 1 action accept
-set firewall name LAN-to-MGMT rule 1 state established enable
 ```
 * commit, save
 
