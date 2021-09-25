@@ -145,6 +145,11 @@ set zone-policy zone MGMT from LAN firewall name LAN-to-MGMT
 * Commit, Save
 
 ```
+set firewall name LAN-to-MGMT rule 1 action accept
+```
+* Commit, Save
+
+```
 set firewall name LAN-to-MGMT rule 10 action accept
 set firewall name LAN-to-MGMT rule 10 destination address 172.16.200.10
 set firewall name LAN-to-MGMT rule 10 destination port 514
