@@ -139,8 +139,8 @@ set firewall name LAN-to-MGMT default-action drop
 set firewall name LAN-to-MGMT  enable-default-log
 set firewall name MGMT-to-LAN default-action drop
 set firewall name MGMT-to-LAN enable-default-log 
-set zone-policy  zone MGMT from LAN firewall name LAN-to-MGMT
-set zone-policy zone LAN from MGMT firewall name MGMT-to-LAN
+set zone-policy  zone LAN from MGMT firewall name LAN-to-MGMT
+set zone-policy zone MGMT from LAN firewall name MGMT-to-LAN
 ```
 * Commit, Save
 
