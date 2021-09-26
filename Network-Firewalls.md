@@ -61,7 +61,7 @@ set firewall name DMZ-to-WAN rule 1 state established enable
 * commit, save
 * wget web01 from rw01, this should work now!
 
-## DMZ and LAN Traffic
+### DMZ and LAN Traffic
 * Config
 ```
 set firewall name DMZ-to-LAN default-action drop
@@ -86,7 +86,7 @@ set firewall name DMZ-to-LAN rule 10 protocl udp
 * Commit, save
 * You should be able to send messages from Web01 to Log01
 
-## LAN to DMZ
+### LAN to DMZ
 * Config
 ```
 set firewall name LAN-to-DMZ rule 15 action accept
@@ -102,7 +102,7 @@ set firewall name DMZ-to-LAN rule 15 state established enable
 ```
 * commit, save
 
-## LAN-to-WAN
+### LAN-to-WAN
 * Config
 ```
 set firewall name LAN-to-WAN default-action drop
@@ -112,7 +112,7 @@ set firewall name LAN-to-WAN rule 1 action accept
 ```
 * Commit, save
 
-## WAN-to-LAN
+### WAN-to-LAN
 * Config
 ```
 set firewall name WAN-to-LAN default-action drop
@@ -122,12 +122,7 @@ set firewall name WAN-to-LAN rule 1 action accept
 ```
 * Commit, save
 
-# Configuring fw-mgmt
-* wks01 should be able to ping log01 and browse to splunk on log01 before you start this configuration
-  * ping 172.16.200.10
-  * http://172.16.200.10:8000/
-
-# Nat Port Forwarding
+### Nat Port Forwarding
 * On fw01, config
 ```
 set nat destination rule 10 inbound-interface eth0
@@ -137,6 +132,11 @@ set nat destination rule 10 protocol tcp
 set nat destination rule 10 translation address 172.16.50.3
 ```
 * Commit, Save
+
+# Configuring fw-mgmt
+* wks01 should be able to ping log01 and browse to splunk on log01 before you start this configuration
+  * ping 172.16.200.10
+  * http://172.16.200.10:8000/
 
 
 # Create LAN and MGMT zones on fw-mgmt
