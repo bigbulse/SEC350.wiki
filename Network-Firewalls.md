@@ -127,7 +127,19 @@ set firewall name WAN-to-LAN rule 1 action accept
   * ping 172.16.200.10
   * http://172.16.200.10:8000/
 
-### Create LAN and MGMT zones on fw-mgmt
+# Nat Port Forwarding
+* On fw01, config
+```
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 description "Port Forwarding HTTP from WAN to Web01"
+set nat destination rule 10 destination port 80
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 translation address 172.16.50.3
+```
+* Commit, Save
+
+
+# Create LAN and MGMT zones on fw-mgmt
 * Config
 ```
 set zone-policy zone MGMT interface eth1
