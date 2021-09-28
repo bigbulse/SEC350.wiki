@@ -42,3 +42,22 @@ set firewall name DMZ-to-WAN rule 20 source address 172,160.50.4
 * add `local7.info @172.16.200.10` to /etc/rsyslog.d/sec350.conf
 
 ## Wks1
+* Go to the Proxy Settings on wks1 and configure to use proxy01 as the proxy:
+```
+Manual configuration
+Proxy IP: 172.16.50.4
+Proxy port: 3128
+```
+## FW1 with Proxy rules
+```
+set firewall name LAN-to-DMZ rule 20 action accept
+set firewall name LAN-to-DMZ rule 20 destination address 172.16.50.4
+set firewall name LAN-to-DMZ rule 20 destination port 3128
+set firewall name LAN-to-DMZ rule 20 protocol tcp
+```
+Change the temporary DMZ-to-WAN http rule from earlier to:
+```
+set firewall name DMZ-to-WAN rule 20 description "Proxy Outbound"
+del firewall name DMZ-to-WAN rule 20 destination port
+```
+* Commit, Save
