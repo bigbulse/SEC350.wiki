@@ -38,6 +38,7 @@ set firewall name DMZ-to-WAN rule 20 source address 172,160.50.4
 * `firewall-cmd --reload`
 * Backup /etc/squid/squid.conf file
 * `wget http://10.0.17.3/sec350/sec350-squid.conf `
+* rename to squid.conf
 * restart squid
 * add `local7.info @172.16.200.10` to /etc/rsyslog.d/sec350.conf
 
@@ -61,3 +62,12 @@ set firewall name DMZ-to-WAN rule 20 description "Proxy Outbound"
 del firewall name DMZ-to-WAN rule 20 destination port
 ```
 * Commit, Save
+
+## FW1 Lock down LAN-to-WAN Firewall
+* Add the “state established enabled” to rule 1 on LAN-to-WAN
+
+## Web01 and Log01 - yum  DMZ based proxy serve
+* Add the proxy address to to top of /etc/yum.conf
+`proxy=http://172.16.50.4:3128`
+* Comment out all of the mirrorlist lines and uncommented the baseurel lines from /etc/yum.repos.d/CentOS-Base.repo.  
+* Do a yum clean all and a search for wireshark to test your proxy configuration on both web01 and log01
