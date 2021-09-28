@@ -15,3 +15,30 @@ set firewall name DMZ-to-WAN rule 10 protocol udp
 ```
 
 ## Proxy01
+* SEC350-DMZ nic
+* NMTUI -> 172.16.50.4/29, proxy1-blaise
+* add sudo user
+* Add the following line to sec350.conf in /etc/rsyslog.d on web01
+```
+user.notice @172.16.200.10
+authpriv.* @172.16.200.10
+```
+* create a temp firewall rule to allow proxy01 to initiate an http connection essentially anywhere
+```
+set firewall name DMZ-to-WAN rule 20 action accept
+set firewall name DMZ-to-WAN rule 20 description "TEMP http from Proxy1 to WAN"
+set firewall name DMZ-to-WAN rule 20 destination port 80
+set firewall name DMZ-to-WAN rule 20 protocol tcp
+set firewall name DMZ-to-WAN rule 20 source address 172,160.50.4
+```
+* commit, DONT save
+* `sudo yum install squid`
+* Enable and start the squid service
+* `firewall-cmd --add-service=squid --permament`
+* `firewall-cmd --reload`
+* Backup /etc/squid/squid.conf file
+* `wget http://10.0.17.3/sec350/sec350-squid.conf `
+* restart squid
+* add `local7.info @172.16.200.10` to /etc/rsyslog.d/sec350.conf
+
+## Wks1
