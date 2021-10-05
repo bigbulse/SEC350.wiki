@@ -53,6 +53,7 @@ set firewall name LAN-to-MGMT rule 30 destination address 172.16.200.11
 set firewall name LAN-to-MGMT rule 30 destination port 53
 set firewall name LAN-to-MGMT rule 30 protocol udp
 ```
+* `set service dns forwarding domain sec350.local server 172.16.200.11`
 
 ## FW1
 ```
@@ -66,3 +67,15 @@ set firewall name LAN-to-DMZ rule 30 action accept
 set firewall name LAN-to-DMZ rule 30 source address 172.16.200.11
 set firewall name LAN-to-DMZ rule 30 source port 53
 set firewall name LAN-to-DMZ rule 30 protocol udp
+```
+* `set service dns forwarding domain sec350.local server 172.16.200.11`
+
+## Web01
+* verfiy with `Nslookup`
+* `nslokup`
+```
+>server 172.16.200.11
+>172.16.200.11
+>exit
+```
+* Change the IPs in /etc/rsyslog.d/sec350.conf to host names 
