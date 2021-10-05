@@ -24,7 +24,7 @@ IP Adress -> Host Name
   * New Host (A or AAA)
   * name: mgmt01-blaise
   * IP: 172.16.200.11
-  * Repeat for all hosts (log01, fw01, proxy01, wks01)
+  * Repeat for all hosts (log01, fw01, proxy01, wks01, web01)
   * Note for fw1-blaise: 172.16.150.2
 * Right click "Reverse Lookup Zones"
   * New Zone
