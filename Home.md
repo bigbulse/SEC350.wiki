@@ -24,3 +24,10 @@
 
 # Week 4: 9/21/21
 * Zones
+* [Firewalls](https://github.com/bigbulse/SEC350/wiki/Network-Firewalls)
+
+# Week 5: 9/28/21 
+* [Proxy Server](https://github.com/bigbulse/SEC350/wiki/Proxy-Servers)
+
+# Week 6: 10/5/21
+* [DNS](https://github.com/bigbulse/SEC350/wiki/DNS-&-Name-Resolution)
