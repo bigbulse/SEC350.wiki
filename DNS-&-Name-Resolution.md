@@ -48,4 +48,11 @@ IP Adress -> Host Name
 
 ## FW-MGMT
 ```
+set firewall name LAN-to-MGMT rule 30 action accept
+set firewall name LAN-to-MGMT rule 30 destination address 172.16.200.11
+set firewall name LAN-to-MGMT rule 30 destination port 53
+set firewall name LAN-to-MGMT rule 30 protocol udp
+```
 
+## FW1
+```
