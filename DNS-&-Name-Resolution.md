@@ -39,3 +39,13 @@ IP Adress -> Host Name
 * Repeat whole Reverse Lookup Zone process for the DMZ and LAN zones
 ### Configuring the Hosts to use Our Local DNS Server
 * Currently, DNS is set up but not working
+* We will fix this by making hosts ask the DNS server
+* Change the MGMT01 network adapter settings (in windows) to have the DNS set to mgmt01 (172.16.200.11)
+  * Verify
+  * `ping mgmt01-blaise.sec350.local -n 1`
+  * `nslookup mgmt01-blaise.sec350.local`
+  * `nslookup 172.16.200.11`
+
+## FW-MGMT
+```
+
