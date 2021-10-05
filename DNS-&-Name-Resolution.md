@@ -63,4 +63,6 @@ set firewall name DMZ-to-LAN rule 30 protocol udp
 ```
 ```
 set firewall name LAN-to-DMZ rule 30 action accept
-set firewall name LAN-to-DMZ rule 30 
+set firewall name LAN-to-DMZ rule 30 source address 172.16.200.11
+set firewall name LAN-to-DMZ rule 30 source port 53
+set firewall name LAN-to-DMZ rule 30 protocol udp
