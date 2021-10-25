@@ -14,12 +14,12 @@ network:
 ```
 
 ## web01
-###sec350.conf
+### sec350.conf
 ```
 user.notice @web01-blaise.sec350.local
 authpriv.* @web01-blaise.sec350.local
 ```
-###index.html
+### index.html
 ```
 <html>
 <head>
