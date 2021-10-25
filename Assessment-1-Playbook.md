@@ -16,8 +16,20 @@ network:
 ## web01
 ###sec350.conf
 ```
+user.notice @web01-blaise.sec350.local
+authpriv.* @web01-blaise.sec350.local
+```
 ###index.html
-
+```
+<html>
+<head>
+<title> Web01-Blaise Webpage </title>
+</head>
+<body>
+<h1> web01-blaise webpage </h1>
+</body>
+</html>
+```
 
 ## FW Configuration
 ### DMZ-to-LAN
