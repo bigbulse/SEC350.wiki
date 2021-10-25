@@ -18,23 +18,18 @@
 * Log into bnotter
 * Open a terminal and navigate to `/etc/netplan/01-network-manager-all.yaml`
 * Edit the network manager:
-  > network:
-    >> version: 2
-
-    >> render: NetworkManager
-    
-    >> ethernets:
-    
-    >> ens160:
-  
-    >> addresses:
-    >>>  10.0.17.11
-
-    >> gateway: 10.0.17.2
-
-    >> namesevers:
-    >>>  [10.0.17.2]
-
+```
+network:
+  version: 2
+  render: NetworkManager
+  ethernets:
+    ens160:
+     addresses:
+       - 10.0.17.11
+     gateway: 10.0.17.2
+     namesevers:
+       addresses: [10.0.17.2]
+```
 * sudo netplan apply
 
 ## fw01
