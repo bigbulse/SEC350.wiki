@@ -31,12 +31,7 @@ network:
        addresses: [10.0.17.2]
 ```
 * sudo netplan apply
-* If the netplan doesnt work try adding this:
-```
-    routes:
-    - to: 172.16.50.0/29
-      via: 10.0.17.111
-```
+
 
 ## fw01
 * Set the network adapters for the vm as follows:
