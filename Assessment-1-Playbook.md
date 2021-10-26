@@ -57,6 +57,14 @@ https://github.com/bigbulse/SEC350/wiki/Logging
   * `set service dns forwarding listen-address 172.16.50.2`
   * `set service dns forwarding allow-from 172.16.50.0/29`
   * commit and save
+
+```
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 description "Port Forwarding HTTP from WAN to Web01"
+set nat destination rule 10 destination port 80
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 translation address 172.16.50.3
+```
 ### DMZ-to-LAN
 ![DMZ-to-LAN](https://github.com/bigbulse/SEC350/blob/main/Firewall%20Screenshots/DMZ-to-LAN.PNG)
 
