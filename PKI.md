@@ -69,11 +69,14 @@ openssl ca -in web01.csr -out web01.cert
 openssl x509 -in web01.cert -out web01.cert
 ```
 *  cat the web01.cert file, it should be PEM encoded only
+
 ```
 scp bnotter@172.16.150.12:/home/bnotter/web01.cert .
 ```
+
 ```
 scp web01.cert bnotter@172.16.50.5:
+```
 ```
 openssl x509 -in web01.cert -text -noout
 ```
@@ -84,13 +87,18 @@ openssl x509 -in web01.cert -text -noout
   * openssl x509 -in cacert.pem -out /home/bnotter/cacert.pub
   * cat cacert.pub and make sure it is in PEM format
 * On MGMT
+
 ```
 scp bnotter@172.16.150.12:/home/bnotter/cacert.pub .
+
 ```
+
 ```
 scp cacert.pub bnotter@172.16.50.5:
 ```
+
 * On Web01
+
 ```
 openssl x509 -in cacert.pub -noout -text
 ```
