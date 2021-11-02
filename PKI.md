@@ -96,3 +96,24 @@ openssl x509 -in cacert.pub -noout -text
 ```
 
 ## Web01 SSL
+* Create a DMZ-to-WAN firewall rule to allow source 172.16.50.5 and destination port 80
+* Create a WAN-to-DMZ rule to allow state established
+* On Web01
+  * `sudo yum install mod_ss`
+* sudo mkdir /etc/httpd/ssl
+* sudo cp cacert.pub web01.cert web01.key /eyc/httpd/ssl/
+* sudo chown -R root:apache: /etc/httpd/ssl
+* sudo chmod 640 /etc/httpd/ss/*
+* sudo ls -l /etc/httpd/ssl/
+* Modify the ssl configuration file on web01 /etc/httpd/conf.d/ssl.conf to reference the new certificate and key locations. Uncomment SSLCertificateChainFile and remember to use cacert.pub as the filename and not cacert.pem as in the screensh
+* sudo restorecon -R /etc/httpd
+* restart httpd
+* LAN-to-DMZ firewall rule for port 443 https
+
+## Trust on windows
+* Using the Manage computer certificates Control Panel app, figure out how to import cacert.pub into your Trusted Root Certification Authorities Certificate Store. (you will have to adjust the “browse file extension” to *.* so that it shows up in the dialog box). You should have a copy of cacert.pub on MGMT01, but if not, you can scp it from ca01.
+
+## Hostname mismatch
+Because we do not currently have a DNS server in our architecture, the mismatch between the IP address (172.16.50.5) and the hostname (web01-yourname) will display an error even though the certificate is deemed OK. You can fix this by adding an entry to the hosts file on mgmt01.
+
+* Note: administrative privileges are required to edit the file C:\Windows\System32\drivers\etc\hosts
