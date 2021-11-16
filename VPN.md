@@ -47,5 +47,16 @@ set interfaces openvpn vtun0 tls key-file  /config/auth/fw01-blaise.key
 commit
 save
 ```
-* create VPN-to-LAN with default action drop
-* create LAN-to-VPN with default action drop
+
+```
+set zone-policy zone WAN interface vtun0
+set firewall name VPN-to-LAN default-action drop
+set firewall name LAN-to-VPN default-action drop
+set firewall name VPN-to-LAN default-action drop
+set firewall name LAN-to-VPN default-action drop
+set firewall name VPN-to-DMZ default-action drop
+set firewall name DMZ-to-VPN default-action drop
+```
+
+## Provisioning VPN clients
+### CA01
