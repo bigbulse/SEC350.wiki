@@ -52,10 +52,12 @@ save
 set zone-policy zone VPN interface vtun0
 set firewall name VPN-to-LAN default-action drop
 set firewall name LAN-to-VPN default-action drop
-set firewall name VPN-to-LAN default-action drop
-set firewall name LAN-to-VPN default-action drop
+set zone-policy zone VPN from LAN firewall name LAN-to-VPN
+set zone-policy zone LAN from VPN firewall name VPN-to-LAN
 set firewall name VPN-to-DMZ default-action drop
 set firewall name DMZ-to-VPN default-action drop
+set zone-policy zone VPN from DMZ firewall name DMZ-to-VPN
+set zone-policy zone DMZ from VPN firewall name VPN-to-DMZ
 ```
 
 ## Provisioning VPN clients
