@@ -101,3 +101,10 @@ set firewall name VPN-to-LAN rule 10 destination address 172.16.150.12
 set firewall name VPN-to-LAN rule 10 destination port 22
 set firewall name VPN-to-LAN rule 10 protocol tcp
 ```
+```
+set firewall name VPN-to-LAN rule 15 action accept
+set firewall name VPN-to-LAN rule 15 description "VPN RDP to MGMT01"
+set firewall name VPN-to-LAN rule 15 destination address 172.16.150.5
+set firewall name VPN-to-LAN rule 15 destination port 3389
+set firewall name VPN-to-LAN rule 15 protocol tcp
+```
