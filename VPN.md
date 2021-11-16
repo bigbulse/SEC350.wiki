@@ -60,3 +60,42 @@ set firewall name DMZ-to-VPN default-action drop
 
 ## Provisioning VPN clients
 ### CA01
+* cd /etc/pki/CA
+* mkdir -p vpn/rw01
+* cd vpn/rw01
+* openssl req -new -nodes -keyout fw01.pem -out rw01.csr
+* openssl ca -in rw01.csr 0out rw01.cert
+### Transfer
+* cp /etc/pki/CA/cacert.pem .
+* cd ..
+* zip -er client_keys.zip rw01
+* scp client_keys.zip cyber.local_creds@cyber@10.0.17.3:
+* ssh cyber.local_creds@cyber@10.0.17.3 ls
+
+### RW01
+* scp cyber.local_creds@cyber@10.0.17.3:~/client_keys.zip .
+* unzip client_keys.zip
+
+**Creating a New Connection**
+
+* Configure a new VPN connection.  Make sure to use the WAN IP (10.0.17.XX) of your fw01 as the VPN gateway.
+  * install  network-manager-openvpn-gnome package and then restart your network-manager using systemct
+* connect to the vpn via the internet button at the top
+
+### FW01
+*  allow VPN clients to SSH to ca01 and RDP to MGMT01
+```
+set firewall name VPN-to-LAN rule 1 action accept
+set firewall name VPN-to-LAN rule 1 state established enbale
+```
+```
+set firewall name LAN-to-VPN rule 1 action accept
+set firewall name LAN-to-VPN rule 1 state established enbale
+```
+```
+set firewall name VPN-to-LAN rule 10 action accept
+set firewall name VPN-to-LAN rule 10 description "VPN SSH to CA01"
+set firewall name VPN-to-LAN rule 10 destination address 172.16.150.12
+set firewall name VPN-to-LAN rule 10 destination port 22
+set firewall name VPN-to-LAN rule 10 protocol tcp
+```
