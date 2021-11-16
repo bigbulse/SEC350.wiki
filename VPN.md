@@ -49,7 +49,7 @@ save
 ```
 
 ```
-set zone-policy zone WAN interface vtun0
+set zone-policy zone VPN interface vtun0
 set firewall name VPN-to-LAN default-action drop
 set firewall name LAN-to-VPN default-action drop
 set firewall name VPN-to-LAN default-action drop
