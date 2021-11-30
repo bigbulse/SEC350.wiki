@@ -52,10 +52,11 @@ mv /var/lib/cloud/ ~/backup/cloud-lib
 * All configurations will be under the directory: /opt/zeek/etc
 * All log files will be under the directory: /opt/zeek/logs
 * Open `node.cfg`
+  * Comment out the top section [zeek] and update the cluster section as below
   * uncomment logger through worker. Set hostnames to `zeek-blaise`
   * worker1 interface ens160, worker2 interface ens192
 * edit  networks.cfg 
-* comment out whats in there already
+  * comment out whats in there already
 * add the following:
 ```
 172.16.50.0/29 SEC-350-DMZ
@@ -63,3 +64,18 @@ mv /var/lib/cloud/ ~/backup/cloud-lib
 ```
 * edit zeekctl.cfg
   * Change Zeek’s log retention policy to 86400
+* edit /etc/environment
+* zeekctl
+  * deploy
+  * status
+
+### Web01
+* nslookup cnn.com
+* wget champlain.edu
+
+### Zeek
+* these should appear in /opt/zeek/logs/current/dns.log and /http.log respectively
+
+### RW01
+* Navigate to 10.0.17.3/sec350/zeek/lab-13-notes.txt
+* Run the attacks
