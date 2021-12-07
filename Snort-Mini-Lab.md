@@ -38,6 +38,8 @@ config classification: SEC350-event, SEC350 Test Event,1
 ### Custom Rule 3
 * Failed FTP Logins
   * `alert tcp 172.16.50.50 21 -> any any (msg:”FTP Failed Login”; content:"503 Login with USER first"; sid:1000002; rev:1; classtype:SEC350-event;)`
+### Default Rules
+* Located in /etc/snort/rules/web-attacks.rules file
 
 
 
