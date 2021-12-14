@@ -6,7 +6,7 @@
   * One firewall per direction per interface
     * 3 zones, 6 firewalls
 3. Assign the firewalls to the zones
-  * `set zone-policy  DMZ from WAN firewall name DMZ-to-WAN`
+  * `set zone-policy  DMZ from WAN firewall name WAN-to-DMZ`
 4. Create the rules in the firewalls
   * `set firewall name DMZ-to-WAN rule x`
 ***
